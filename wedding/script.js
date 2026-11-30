@@ -27,8 +27,10 @@
     for (var n = 1; n <= lastDate; n++) {
       var dayCls = 'cal__day';
       var dowIdx = (firstDay + n - 1) % 7;
-      if (dowIdx === 0) dayCls += ' is-sun';
-      if (dowIdx === 6) dayCls += ' is-sat';
+      if (n !== 28) {
+        if (dowIdx === 0) dayCls += ' is-sun';
+        if (dowIdx === 6) dayCls += ' is-sat';
+      }
       if (n === 28) {
         dayCls += ' cal__day--wedding';
         html += '<div class="' + dayCls + '" aria-label="2월 28일 예식일">' + n + '</div>';
